@@ -9,6 +9,7 @@ Data Engineering Interview Handbook. A Docusaurus v3 site plus a YAML question b
 
 ## Commands
 `pnpm dev` · `pnpm build` · `pnpm test` · `pnpm typecheck` · `pnpm lint` · `pnpm format:check`.
+Browser smoke test + axe (not in CI): `pnpm build && pnpm serve --port 3214 --no-open`, then `pnpm e2e` (Chromium, Firefox, WebKit) or `pnpm e2e webkit <url>`. First run: `pnpm exec playwright-core install chromium firefox webkit`. Run it before opening a PR that touches components or pages.
 Python (venv + `requirements.txt`, exact `==` pins): `python datasets/generate.py` (regenerate Parquet + checksums), `python scripts/verify_sql.py` (compare every SQL solution to its golden CSV; `--update-golden` rewrites them, so review the diff), `python scripts/verify_python.py` (run each Python question's `tests` against its `solution.python`).
 - Python `duckdb` must match the engine inside `@duckdb/duckdb-wasm` (1.32.0 = DuckDB v1.4.3). Bump both together, plus the vendored Parquet extension in `vendor/duckdb-extensions/`.
 

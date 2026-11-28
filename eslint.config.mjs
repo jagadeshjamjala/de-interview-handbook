@@ -24,6 +24,11 @@ export default tseslint.config(
     languageOptions: {globals: {...globals.browser, ...globals.node}},
   },
   {
+    // Browser smoke test: runs in Node, with callbacks evaluated in the page.
+    files: ['e2e/*.mjs'],
+    languageOptions: {globals: {...globals.node, ...globals.browser}},
+  },
+  {
     // Module Web Worker for the Python playground.
     files: ['apps/website/static/*.mjs'],
     languageOptions: {globals: globals.worker},

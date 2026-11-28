@@ -43,6 +43,14 @@ pnpm dev          # http://localhost:3000/de-interview-handbook/
 
 Other scripts: `pnpm build`, `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm questions`. The plan and decisions behind the project are in [PLAN.md](PLAN.md).
 
+**Browser smoke test.** `e2e/smoke.mjs` drives the main features (both playgrounds, planner, flashcards, canvas, radar, drills, mock interviews, search) in Chromium, Firefox and WebKit, then checks key pages with axe (WCAG A/AA, light and dark, phone and desktop):
+
+```bash
+pnpm exec playwright-core install chromium firefox webkit   # first time only
+pnpm build && pnpm serve --port 3214 --no-open               # in another terminal
+pnpm e2e                                                     # or: pnpm e2e webkit <site url>
+```
+
 ## License
 
 This repo has two licenses:
