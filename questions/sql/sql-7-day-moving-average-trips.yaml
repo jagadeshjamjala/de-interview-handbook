@@ -80,3 +80,6 @@ dialect_notes:
   bigquery:
     note: '`UNNEST(GENERATE_DATE_ARRAY(first_day, last_day))` returns dates directly.'
     source: https://cloud.google.com/bigquery/docs/reference/standard-sql/array_functions#generate_date_array
+resources:
+  - title: PostgreSQL docs — Window functions tutorial
+    url: https://www.postgresql.org/docs/current/tutorial-window.html

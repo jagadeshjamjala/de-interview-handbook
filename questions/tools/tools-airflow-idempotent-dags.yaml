@@ -63,3 +63,5 @@ resources:
     url: https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html
   - title: Airflow — Templates reference (data interval, ds)
     url: https://airflow.apache.org/docs/apache-airflow/stable/templates-ref.html
+  - title: Maxime Beauchemin — Functional data engineering
+    url: https://maximebeauchemin.medium.com/functional-data-engineering-a-modern-paradigm-for-batch-data-processing-2327ec32c42a

@@ -66,3 +66,6 @@ dialect_notes:
   sqlserver:
     note: 'No `QUALIFY`. Keep the ranking in a CTE or subquery and filter in the outer query, as above.'
     source: https://learn.microsoft.com/en-us/sql/t-sql/functions/row-number-transact-sql
+resources:
+  - title: PostgreSQL docs — Window functions tutorial
+    url: https://www.postgresql.org/docs/current/tutorial-window.html

@@ -46,3 +46,6 @@ follow_ups:
     a: 'Debezium emits 300 million change events once the transaction commits, so the pipeline sees a burst: Kafka lag spikes, the merge into the lakehouse table becomes huge and slow, and the WAL may grow on the source while the connector catches up. Mitigate by scaling consumers, merging in batches, alerting on lag and WAL size, and asking for large updates to be batched or coordinated in advance.'
   - q: 'The business wants "orders as they looked yesterday at 09:00". Which table answers it?'
     a: "A history table: either the raw change log (every version with its commit timestamp) or an SCD2 table built from it, queried with `valid_from <= '... 09:00' < valid_to`. Table time travel can also answer it if snapshots are kept that long."
+resources:
+  - title: Debezium docs — Architecture
+    url: https://debezium.io/documentation/reference/stable/architecture.html
