@@ -51,3 +51,5 @@ resources:
     url: https://spark.apache.org/docs/latest/sql-data-sources-load-save-functions.html#bucketing-sorting-and-partitioning
   - title: Apache Iceberg — Partitioning (bucket transform)
     url: https://iceberg.apache.org/docs/latest/partitioning/
+  - title: Databricks docs — When to partition tables
+    url: https://docs.databricks.com/aws/en/tables/partitions

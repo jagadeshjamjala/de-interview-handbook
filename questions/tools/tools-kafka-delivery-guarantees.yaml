@@ -57,3 +57,5 @@ resources:
     url: https://kafka.apache.org/documentation/#semantics
   - title: Kafka documentation — Producer configs
     url: https://kafka.apache.org/documentation/#producerconfigs
+  - title: Confluent blog — Exactly-once semantics in Apache Kafka
+    url: https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/

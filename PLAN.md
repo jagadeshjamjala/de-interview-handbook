@@ -326,6 +326,8 @@ Adds **Cloud Data Engineer**, **ETL / Integration Engineer** and **Data Warehous
 3. ETL / Integration Engineer: ETL & integration page, messy-files dataset and questions, drills.
 4. Cloud Data Engineer: cloud platforms pages (AWS first, service equivalence table), questions, canvas presets, radar axis, drills.
 
+**Further reading (2026-12-02).** Primary-source reading links (official docs and the original authors' articles) added to question `resources:` and as a *Further reading* list on round pages. Caps so it doesn't overwhelm: at most 3 links per question including existing ones, at most 3 picks per round page with one line on when to read it, no standalone link-list page. Links only, never quoted text.
+
 - Python playground (Pyodide) with test cases
 - Pipeline design canvas (drag boxes: source → ingest → store → transform → serve) with a self-review checklist
 - Incident drills: branching "what do you check next?" scenarios

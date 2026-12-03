@@ -52,3 +52,5 @@ resources:
     url: https://kafka.apache.org/documentation/#intro_concepts_and_terms
   - title: Kafka documentation — Producer configs
     url: https://kafka.apache.org/documentation/#producerconfigs
+  - title: Apache Kafka — Introduction
+    url: https://kafka.apache.org/intro/

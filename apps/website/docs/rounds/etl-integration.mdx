@@ -72,3 +72,9 @@ Then try the [incident drills](/drills) "The partner's file didn't arrive" and "
 - Loading late files under the arrival date instead of their business date.
 - `CAST` on raw text that fails the whole load on one bad value; use safe parsing and rejects.
 - Comparing columns with `<>` when either side can be NULL.
+
+## Further reading
+
+- [AWS: ETL vs ELT](https://aws.amazon.com/compare/the-difference-between-etl-and-elt/): a short primer for the "why are teams moving to ELT?" question.
+- [Debezium: architecture](https://debezium.io/documentation/reference/stable/architecture.html): read this if you can't explain how log-based CDC gets changes out of a database.
+- [Maxime Beauchemin: functional data engineering](https://maximebeauchemin.medium.com/functional-data-engineering-a-modern-paradigm-for-batch-data-processing-2327ec32c42a): the case for idempotent, partition-overwrite loads, from the creator of Airflow.

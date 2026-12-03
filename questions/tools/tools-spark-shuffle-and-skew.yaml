@@ -48,3 +48,5 @@ follow_ups:
 resources:
   - title: Spark docs — Performance tuning (AQE, skew join, broadcast)
     url: https://spark.apache.org/docs/latest/sql-performance-tuning.html
+  - title: Spark docs — Cluster mode overview
+    url: https://spark.apache.org/docs/latest/cluster-overview.html

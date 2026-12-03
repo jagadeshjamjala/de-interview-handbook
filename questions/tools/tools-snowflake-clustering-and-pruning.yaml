@@ -52,3 +52,5 @@ resources:
     url: https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions
   - title: Snowflake docs — Clustering keys & clustered tables
     url: https://docs.snowflake.com/en/user-guide/tables-clustering-keys
+  - title: Snowflake docs — Key concepts and architecture
+    url: https://docs.snowflake.com/en/user-guide/intro-key-concepts

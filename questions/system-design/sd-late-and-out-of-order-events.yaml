@@ -42,3 +42,8 @@ follow_ups:
     a: "Show the numbers as provisional, for example a lighter style or a '~' until the window's watermark passes, then mark them final. Or update less often (every 30 seconds) and show the time the data is complete up to. Set expectations so people know recent numbers can change."
   - q: 'A city has almost no traffic at night, so its watermark stalls. What happens, and how do you fix it?'
     a: "With a per-partition or per-key watermark, a quiet city's watermark doesn't advance, so its windows never close. Use an idle-source timeout so idle partitions don't hold back the watermark, or emit heartbeat events, or advance on processing time when no events arrive."
+resources:
+  - title: 'Tyler Akidau — The world beyond batch: Streaming 101'
+    url: https://www.oreilly.com/radar/the-world-beyond-batch-streaming-101/
+  - title: Spark docs — Structured Streaming programming guide
+    url: https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html
