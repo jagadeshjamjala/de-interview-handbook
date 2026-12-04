@@ -16,7 +16,7 @@
 | Content authoring | Claude Code drafts everything; Jagadesh reviews each phase |
 | Tooling | pnpm via **corepack**, pinned in root `package.json` `"packageManager": "pnpm@<version>"`. Python: plain **venv + `requirements.txt` with exact `==` pins**; CI uses `actions/setup-python` with pip cache |
 
-Working name: **Data Engineering Interview Handbook** · repo: `jagadeshjamjala/de-interview-handbook` · hosting: **GitHub Pages** · search: **local search plugin** · custom domain: later.
+Working name: **Data Engineering Interview Handbook** · repo: `jagadeshjamjala/de-interview-handbook` · hosting: **GitHub Pages** · search: **local search plugin** · custom domain: **dataenginterviewhandbook.com** (2026-12-04).
 
 ### Workflow
 - One phase per session; stop for review after each.
@@ -293,7 +293,7 @@ Write original content, levels-tagged, for:
 
 **Backlog (v2):** Drop or paste a CSV → loaded as a DuckDB table in the browser, never uploaded.
 
-**Deferred to future builds (decided):** company interview loops, custom domain, offer section (waiting on cited sources). DataEngTube/DataEngReads: site-level links added 2026-11-25 (footer, Start here, system design and tool pages, README); per-topic links via each question's `resources:` still need specific video and case-study URLs.
+**Deferred to future builds (decided):** company interview loops, offer section (waiting on cited sources). DataEngTube/DataEngReads: site-level links added 2026-11-25 (footer, Start here, system design and tool pages, README); per-topic links via each question's `resources:` still need specific video and case-study URLs.
 
 ### Phase 8 — Practice tools (2026-11-21)
 The deferred Phase 7 items that need no outside input, one PR each:
@@ -340,7 +340,7 @@ Adds **Cloud Data Engineer**, **ETL / Integration Engineer** and **Data Warehous
 - Remaining 20 planned DE 75 questions (5 Python, 5 system design, 10 tools)
 - Offer section, once real cited compensation sources exist
 - Cross-links to your DataEngTube videos and DataEngReads case studies per topic, using each question's `resources:` field
-- Custom domain (add `static/CNAME`, update `SITE_BASE_URL`)
+- ✅ Custom domain: dataenginterviewhandbook.com (2026-12-04)
 
 ---
 
@@ -355,16 +355,16 @@ Adds **Cloud Data Engineer**, **ETL / Integration Engineer** and **Data Warehous
 ## 7. Hosting, search & later decisions
 
 **Hosting — GitHub Pages (decided)**
-- No domain yet, so the site lives at `https://jagadeshjamjala.github.io/de-interview-handbook/`.
-- In `docusaurus.config.ts`: `url: 'https://jagadeshjamjala.github.io'`, `baseUrl: '/de-interview-handbook/'`, `trailingSlash: false`.
+- Live at `https://dataenginterviewhandbook.com` (custom domain since 2026-12-04; the old `jagadeshjamjala.github.io/de-interview-handbook/` address redirects there).
+- In `docusaurus.config.ts`: `url: 'https://dataenginterviewhandbook.com'`, `baseUrl: '/'` (from `SITE_BASE_URL`), `trailingSlash: false`.
 - **Important:** all static asset paths (Parquet datasets, DuckDB-WASM bundles, images) must go through `useBaseUrl()` — never hardcode `/datasets/...`, or the playground breaks on Pages.
 - Self-host the DuckDB-WASM `.wasm` + worker files in `static/duckdb/` (don't rely on a CDN); GitHub Pages serves `.wasm` with the right MIME type.
-- Keep `baseUrl` in one env var (`SITE_BASE_URL`) so switching to a custom domain later is a one-line change plus a `static/CNAME` file.
+- Keep `baseUrl` in one env var (`SITE_BASE_URL`) so moving the site again is a one-line change. The domain itself is set in the repo's Pages settings: GitHub ignores a `CNAME` file for Actions deployments.
 
 **Search — local search plugin (decided)**
 - `@easyops-cn/docusaurus-search-local`: works offline on GitHub Pages, no approval or API keys, index built at deploy time.
 - Revisit Algolia DocSearch only if the site outgrows it (slow index, 500+ pages). Swapping later is config-only.
 
-**Domain — not decided.** Nothing in v1 depends on it.
+**Domain — decided (2026-12-04):** `dataenginterviewhandbook.com`, apex domain (www redirects to it). DNS at the registrar: four `A` records (and optionally four `AAAA`) for GitHub Pages, plus `www` as a `CNAME` to `jagadeshjamjala.github.io`. Enforce HTTPS once the certificate is issued.
 
 **Cross-links to DataEngTube / DataEngReads — v2.** See Phase 7. The schema's optional `resources:` list exists from Phase 2, empty in v1.
