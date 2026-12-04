@@ -60,3 +60,10 @@ main p a:not(.button),
     display: none;
   }
 }
+
+/* Search is a primary way around the site (⌘K / Ctrl+K): give it more room on wide screens. */
+@media (min-width: 1280px) {
+  .navbar__search-input {
+    width: 18rem;
+  }
+}

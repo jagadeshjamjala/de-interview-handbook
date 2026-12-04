@@ -1,4 +1,4 @@
-import {useState, type ReactNode} from 'react';
+import {useEffect, useState, type ReactNode} from 'react';
 import CodeBlock from '@theme/CodeBlock';
 import Link from '@docusaurus/Link';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
@@ -7,7 +7,7 @@ import Spoiler from '@site/src/components/Spoiler';
 import SqlPlayground from '@site/src/components/SqlPlayground';
 import PythonPlayground from '@site/src/components/PythonPlayground';
 import CardTimer from '@site/src/components/CardTimer';
-import {mockModeStore} from '@site/src/lib/store';
+import {markRecent, mockModeStore, starredStore} from '@site/src/lib/store';
 import {ROUND_LABELS, type Question} from '@site/src/lib/questions';
 import styles from './styles.module.css';
 
@@ -26,12 +26,39 @@ export default function QuestionCard({
 }): ReactNode {
   const [trying, setTrying] = useState(false);
   const mock = mockModeStore.use();
+  const starred = starredStore.use().includes(q.id);
+  const toggleStar = () => {
+    const now = starredStore.get();
+    starredStore.set(starred ? now.filter((x) => x !== q.id) : [...now, q.id]);
+  };
+  // "Practiced" = arrived here by link, or clicked into the card (hints, solution, playground).
+  useEffect(() => {
+    if (window.location.hash === `#${q.id}`) markRecent(q.id);
+  }, [q.id]);
   useBrokenLinks().collectAnchor(q.id); // lets the build verify /questions#id links
   return (
-    <article className={styles.card} id={q.id}>
-      <Heading as="h2" className={styles.title}>
-        {q.title}
-      </Heading>
+    <article
+      className={styles.card}
+      id={q.id}
+      onClickCapture={(e) => {
+        if (!(e.target as Element).closest('[data-star]')) markRecent(q.id);
+      }}
+    >
+      <div className={styles.head}>
+        <Heading as="h2" className={styles.title}>
+          {q.title}
+        </Heading>
+        <button
+          type="button"
+          data-star
+          className={`button button--sm ${starred ? 'button--primary' : 'button--secondary'}`}
+          aria-pressed={starred}
+          aria-label={`Star "${q.title}"`}
+          onClick={toggleStar}
+        >
+          {starred ? '★ Starred' : '☆ Star'}
+        </button>
+      </div>
       <div className={styles.meta}>
         <span className="badge badge--primary">{ROUND_LABELS[q.round]}</span>
         <span className={`badge ${styles[q.difficulty]}`}>{q.difficulty}</span>

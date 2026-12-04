@@ -6,6 +6,17 @@
   background: var(--ifm-background-surface-color);
 }
 
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.head button {
+  flex-shrink: 0;
+}
+
 .title {
   font-size: 1.35rem;
   margin-bottom: 0.5rem;
