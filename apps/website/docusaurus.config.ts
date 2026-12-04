@@ -3,7 +3,8 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import docLevels from './plugins/doc-levels';
 
-// Runs in Node.js. Switching to a custom domain = change SITE_BASE_URL (and url) + add static/CNAME.
+// Runs in Node.js. Served at the root of the custom domain, which is set in the repo's Pages settings
+// (a static/CNAME file is ignored for GitHub Actions deployments).
 // Prism's GitHub theme with its low-contrast colors darkened to pass WCAG AA (4.5:1) on its background.
 const AA_FIXES: Record<string, string> = {
   '#999988': '#5c6370', // comment
@@ -20,7 +21,7 @@ const lightCodeTheme = {
   })),
 };
 
-const baseUrl = process.env.SITE_BASE_URL ?? '/de-interview-handbook/';
+const baseUrl = process.env.SITE_BASE_URL ?? '/';
 const repoUrl = 'https://github.com/jagadeshjamjala/de-interview-handbook';
 
 const config: Config = {
@@ -32,7 +33,7 @@ const config: Config = {
     v4: true,
   },
 
-  url: 'https://jagadeshjamjala.github.io',
+  url: 'https://dataenginterviewhandbook.com',
   baseUrl,
   trailingSlash: false,
 

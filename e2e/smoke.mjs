@@ -2,7 +2,7 @@
 //
 //   pnpm build && pnpm serve --port 3214 --no-open     # in one terminal
 //   pnpm e2e                                           # chromium, firefox and webkit
-//   pnpm e2e webkit https://jagadeshjamjala.github.io/de-interview-handbook
+//   pnpm e2e webkit https://dataenginterviewhandbook.com
 //
 // First run only: pnpm exec playwright-core install chromium firefox webkit
 // Exits non-zero if any step fails, a page throws, or axe finds WCAG A/AA violations.
@@ -14,9 +14,10 @@ import {parse} from 'yaml';
 
 const ENGINES = ['chromium', 'firefox', 'webkit'];
 const engines = ENGINES.includes(process.argv[2]) ? [process.argv[2]] : ENGINES;
-const B = (
-  process.argv.find((a) => a.startsWith('http')) ?? 'http://localhost:3214/de-interview-handbook'
-).replace(/\/$/, '');
+const B = (process.argv.find((a) => a.startsWith('http')) ?? 'http://localhost:3214').replace(
+  /\/$/,
+  '',
+);
 const question = (path) =>
   parse(readFileSync(fileURLToPath(new URL(`../questions/${path}`, import.meta.url)), 'utf8'));
 const AXE = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');

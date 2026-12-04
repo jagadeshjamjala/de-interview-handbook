@@ -2,7 +2,7 @@
 
 A free, open-source **practice** handbook for data engineering interviews, with level tracks from Junior to Lead/Staff & EM.
 
-**→ [jagadeshjamjala.github.io/de-interview-handbook](https://jagadeshjamjala.github.io/de-interview-handbook/)**
+**→ [dataenginterviewhandbook.com](https://dataenginterviewhandbook.com)**
 
 - **100 practice questions:** 37 SQL, 10 data modeling, 13 Python, 14 pipeline system design (10 with worked designs), 18 tools, 8 behavioral. Each has hints, a model answer and a weighted rubric.
 - **SQL and Python playgrounds:** solve SQL questions on realistic datasets (DuckDB-WASM) and Python questions against their tests (Pyodide), with instant ✅/❌, all inside your browser.
@@ -38,7 +38,7 @@ Requires Node 20+ (24 recommended) and pnpm via corepack.
 ```bash
 corepack enable pnpm
 pnpm install
-pnpm dev          # http://localhost:3000/de-interview-handbook/
+pnpm dev          # http://localhost:3000/
 ```
 
 Other scripts: `pnpm build`, `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm questions`. The plan and decisions behind the project are in [PLAN.md](PLAN.md).

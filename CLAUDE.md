@@ -20,7 +20,7 @@ Python (venv + `requirements.txt`, exact `==` pins): `python datasets/generate.p
 - **Company tags** require a public source link.
 - **Answers behind `<Spoiler>`**, always.
 - **MDX components** are global (no imports): `<LevelExpectations junior=… mid=… senior=… lead=… />` opens every page; `<RelatedQuestions ids={[…]} | round=… | topic=… />`; `<QuestionEmbed id=… />`; `<Spoiler>`. `pnpm questions` fails on unknown question ids or missing frontmatter.
-- **Static assets via `useBaseUrl()`.** Never hardcode `/datasets/...` (the site is served under `/de-interview-handbook/`).
+- **Static assets via `useBaseUrl()`.** Never hardcode `/datasets/...` (`baseUrl` comes from `SITE_BASE_URL`; the site is at the root of dataenginterviewhandbook.com today).
 - **DuckDB-WASM and datasets** load only on playground/question pages.
 - **Unwritten sections are hidden.** Don't add stub pages. List them on the Roadmap page instead.
 - **localStorage** access is always wrapped in try/catch.
