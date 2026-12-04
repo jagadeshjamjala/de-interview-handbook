@@ -50,3 +50,11 @@ export const newCardsStore = createStore<{day: string; count: number}>('deih.fla
 });
 export const radarStore = createStore<Record<string, number>>('deih.radar', {});
 export const canvasStore = createStore<Diagram>('deih.canvas', {boxes: [], edges: [], checks: []});
+export const starredStore = createStore<string[]>('deih.starred', []);
+export const recentStore = createStore<string[]>('deih.recent', []);
+
+/** Most recent first, no repeats, at most 10. */
+export function markRecent(id: string): void {
+  const now = recentStore.get();
+  if (now[0] !== id) recentStore.set([id, ...now.filter((x) => x !== id)].slice(0, 10));
+}
