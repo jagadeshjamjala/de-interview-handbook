@@ -64,6 +64,8 @@ test('invalid params fall back to defaults', () => {
   assert.equal(p.time, base.time);
   assert.deepEqual(p.days, base.days);
   assert.deepEqual(p.focus, base.focus);
+  for (const role of ['constructor', 'toString', '__proto__'])
+    assert.equal(parseParams(`role=${role}`, base).role, base.role);
 });
 
 test('filters by level and focus, hides planned items, keeps curated order', () => {
