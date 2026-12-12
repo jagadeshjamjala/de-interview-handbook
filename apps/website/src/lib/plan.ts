@@ -117,7 +117,7 @@ export function parseParams(search: string, base: PlanInput): PlanInput {
     weeks: int('weeks', 2, 12, base.weeks),
     hours: int('hours', 1, 40, base.hours),
     focus: p.has('focus') && focus.length ? focus : base.focus,
-    role: role in ROLE_LABELS ? role : base.role,
+    role: Object.hasOwn(ROLE_LABELS, role) ? role : base.role, // not `in`: ?role=constructor would pass
     start: validDate(start) ? start : base.start,
     days: p.has('days') && days.length ? days : base.days,
     time: /^([01]\d|2[0-3]):[0-5]\d$/.test(time) ? time : base.time,
